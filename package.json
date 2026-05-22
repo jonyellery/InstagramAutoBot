@@ -1,0 +1,61 @@
+{
+  "name": "instagram-auto-bot",
+  "productName": "Instagram Auto Bot",
+  "description": "Bot automatizado para Instagram - Follow/Unfollow",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "Developer",
+    "email": "dev@example.com"
+  },
+  "main": "public/electron.js",
+  "homepage": "./",
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "puppeteer-core": "^21.11.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "scripts": {
+    "start:frontend": "set PORT=3001&& react-scripts start",
+    "start:electron": "wait-on http://localhost:3001 && electron .",
+    "start": "concurrently -k \"npm run start:frontend\" \"npm run start:electron\"",
+    "start:electron-only": "electron .",
+    "build": "react-scripts build",
+    "pack-win": "electron-builder --win",
+    "prepack-win": "npm run build"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      "last 1 chrome version"
+    ],
+    "development": [
+      "last 1 chrome version"
+    ]
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^24.9.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.12.0",
+    "react-scripts": "5.0.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "files": [
+      "build/**/*"
+    ],
+    "appId": "com.instagram.autobot",
+    "artifactName": "${productName}-${os}.${ext}",
+    "win": {
+      "target": "portable"
+    }
+  }
+}
